@@ -1,0 +1,9 @@
+# Path to your image folders
+train: FireExtinguisher.v2i.yolov11/train/images
+val: FireExtinguisher.v2i.yolov11/valid/images
+
+# Number of classes
+nc: 1
+
+# Class names
+names: ['fire_extinguisher']
