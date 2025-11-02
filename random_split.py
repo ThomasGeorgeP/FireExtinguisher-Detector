@@ -3,26 +3,19 @@ import random
 import shutil
 import glob
 
-# --- 1. CONFIGURATION ---
-
-# Path to the folder with your new (unsorted) data
 SOURCE_DIR = "pictures_i_took"
 
-# Path to your main training folder
 TRAIN_DIR = "train"
 
-# Path to your main validation folder
 VAL_DIR = "val"
 
-# The split ratio
+
 TRAIN_SPLIT = 0.7
 
-# --- (No need to edit below this line) ---
 
 def split_dataset():
     print("Starting dataset split...")
 
-    # --- 2. DEFINE ALL PATHS ---
     source_img_dir = os.path.join(SOURCE_DIR, 'images')
     source_lbl_dir = os.path.join(SOURCE_DIR, 'labels')
     
@@ -31,13 +24,11 @@ def split_dataset():
     val_img_dest = os.path.join(VAL_DIR, 'images')
     val_lbl_dest = os.path.join(VAL_DIR, 'labels')
 
-    # Create destination folders if they don't exist
     os.makedirs(train_img_dest, exist_ok=True)
     os.makedirs(train_lbl_dest, exist_ok=True)
     os.makedirs(val_img_dest, exist_ok=True)
     os.makedirs(val_lbl_dest, exist_ok=True)
 
-    # --- 3. GET AND SHUFFLE IMAGE FILES ---
     image_files = []
     for ext in ("*.jpg", "*.jpeg", "*.png"):
         image_files.extend(glob.glob(os.path.join(source_img_dir, ext)))
@@ -48,7 +39,6 @@ def split_dataset():
 
     random.shuffle(image_files)  # Shuffle the list randomly
 
-    # --- 4. CALCULATE SPLIT ---
     split_index = int(len(image_files) * TRAIN_SPLIT)
     train_images = image_files[:split_index]
     val_images = image_files[split_index:]
@@ -57,7 +47,6 @@ def split_dataset():
     print(f"Moving {len(train_images)} images to {TRAIN_DIR}")
     print(f"Moving {len(val_images)} images to {VAL_DIR}")
 
-    # --- 5. DEFINE HELPER TO MOVE FILES ---
     def move_file_pair(image_path, img_dest, lbl_dest):
         try:
             # Get the base filename without extension
@@ -71,14 +60,12 @@ def split_dataset():
             # Move the image
             shutil.move(image_path, os.path.join(img_dest, base_name))
 
-            # Move the corresponding label file, *if it exists*
             if os.path.exists(src_lbl_path):
                 shutil.move(src_lbl_path, os.path.join(lbl_dest, label_name))
             
         except Exception as e:
             print(f"Error moving {base_name}: {e}")
 
-    # --- 6. MOVE THE FILES ---
     print("\nMoving training files...")
     for img_path in train_images:
         move_file_pair(img_path, train_img_dest, train_lbl_dest)
