@@ -3,7 +3,7 @@ import random
 import shutil
 import glob
 
-SOURCE_DIR = "pictures_i_took"
+SOURCE_DIR = "unsplash-images-collection"
 
 TRAIN_DIR = "train"
 

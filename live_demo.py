@@ -1,10 +1,10 @@
 import cv2
 from ultralytics import YOLO
 
-model_path = 'runs/detect/yolov11s_new_dataset_augmented3/weights/best.pt'
+model_path = 'runs/detect/yolov11s_final3/weights/best.pt'
 
 
-CONFIDENCE_THRESHOLD = 0.5 
+CONFIDENCE_THRESHOLD = 0.6
 
 try:
     model = YOLO(model_path)

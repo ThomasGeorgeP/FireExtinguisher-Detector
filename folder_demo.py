@@ -3,14 +3,14 @@ import os
 import glob
 from ultralytics import YOLO
 
-model_path = 'runs/detect/yolov11s_fire_extinguisher3/weights/best.pt'
+model_path = 'runs/detect/yolov11s_final3/weights/last.pt'
 
 
-MAX_DISPLAY_WIDTH = 600  #change here for window size
+MAX_DISPLAY_WIDTH = 800  #change here for window size
 
 
 CONFIDENCE_THRESHOLD = 0.5
-IMAGE_EXTENSIONS = ("*.jpg") #add here if more types are added later
+IMAGE_EXTENSIONS = ("20*.jpg","20*.png","20*.jpeg") #add here if more types are added later
 
 
 try:
@@ -19,7 +19,7 @@ except Exception as e:
     print(f"Error loading model: {e}")
     exit()
 
-folder_path = "val/"
+folder_path = "./val/images/"
 
 print(f"Folder selected: {folder_path}")
 

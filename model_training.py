@@ -1,7 +1,7 @@
 from ultralytics import YOLO
 
 def main():
-    old_weights_path = 'runs/detect/yolov11s_fire_extinguisher3/weights/best.pt'
+    old_weights_path = 'runs/detect/yolov11s_final2/weights/best.pt'
     model = YOLO(old_weights_path)
 
     print("Starting training")
